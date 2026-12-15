@@ -1,5 +1,7 @@
 # Daily Signal — GitHub Pages edition
 
+Live: https://vangoghqaq.github.io/daily-signal/
+
 The cloud version of the Daily Signal morning finance brief. It runs
 entirely on GitHub's free tier: **GitHub Actions collects the news every
 30 minutes, GitHub Pages serves the site.** No Mac, no local server —
