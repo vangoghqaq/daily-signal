@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A daily finance brief: macro, markets, live wire, business and global news."
+    />
+    <meta name="theme-color" content="#2a1408" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Daily Signal" />
+    <title>Daily Signal — Morning Finance Brief</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="stylesheet" href="./styles.css?v=12" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 0 1-15.3 6.4L3 16" />
+        <path d="M3 21v-5h5" />
+        <path d="M3 12a9 9 0 0 1 15.3-6.4L21 8" />
+        <path d="M21 3v5h-5" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.34-4.34" />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+        <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24">
+        <path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0" />
+        <path d="M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2.01-1.52" />
+        <path d="M2 8.82a15 15 0 0 1 4.18-2.64M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6h4" />
+      </symbol>
+      <symbol id="i-landmark" viewBox="0 0 24 24">
+        <path d="M10 18v-7M14 18v-7M18 18v-7M3 22h18M6 18v-7" />
+        <path d="M11.12 2.2a2 2 0 0 1 1.76 0l7.87 3.85c.48.23.31.95-.22.95H3.47c-.53 0-.7-.72-.22-.95z" />
+      </symbol>
+      <symbol id="i-newspaper" viewBox="0 0 24 24">
+        <path d="M15 18h-5M18 14h-8" />
+        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+        <rect width="8" height="4" x="10" y="6" rx="1" />
+      </symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24">
+        <path d="M16.25 7.76a6 6 0 0 1 0 8.48M19.08 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14M7.75 16.24a6 6 0 0 1 0-8.48" />
+        <circle cx="12" cy="12" r="2" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M12 16v5M16 14v7M20 10v11M4 18v3M8 14v7" />
+        <path d="m22 3-8.65 8.65a.5.5 0 0 1-.71 0L9.35 8.35a.5.5 0 0 0-.7 0L2 15" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.99 12.49a9 9 0 1 1-9.48-9.47c.41-.03.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.4" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M2 5h20M6 12h12M9 19h6" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#news-feed">Skip to the news list</a>
+
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="masthead-inner">
+          <a class="brand" href="./" aria-label="Daily Signal home">
+            <span class="brand-mark" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="brand-copy">
+              <strong>DAILY <em>Signal</em></strong>
+              <small>MORNING FINANCE BRIEF</small>
+            </span>
+          </a>
+
+          <div class="masthead-date" aria-live="polite">
+            <span id="masthead-weekday">Thursday</span>
+            <strong id="masthead-date">Sep 17, 2026</strong>
+          </div>
+
+          <div class="masthead-actions">
+            <button
+              class="icon-button"
+              id="search-toggle"
+              type="button"
+              aria-label="Search news"
+              title="Search news"
+            >
+              <svg><use href="#i-search"></use></svg>
+            </button>
+            <button
+              class="icon-button"
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+            >
+              <svg class="theme-icon-light"><use href="#i-sun"></use></svg>
+              <svg class="theme-icon-dark"><use href="#i-moon"></use></svg>
+            </button>
+            <button class="refresh-button" id="refresh-button" type="button">
+              <svg><use href="#i-refresh"></use></svg>
+              <span>REFRESH</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="status-band" id="status-band">
+        <div class="status-band-inner">
+          <div class="status-primary">
+            <span class="status-light" id="status-light"></span>
+            <span id="status-text">Reading local snapshot…</span>
+          </div>
+          <div class="status-metrics">
+            <span><b id="status-count">0</b> stories</span>
+            <span><b id="status-sources">0</b> sources live</span>
+            <span id="status-next">Waiting for first collection</span>
+          </div>
+          <div class="offline-badge" id="offline-badge" hidden>
+            <svg><use href="#i-wifi-off"></use></svg>
+            <span id="connection-badge-text">Offline</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-command" id="mobile-command">
+        <label class="mobile-search">
+          <svg><use href="#i-search"></use></svg>
+          <input id="mobile-search-input" type="search" placeholder="Search headlines, sources, tags" />
+        </label>
+        <button class="icon-button" id="mobile-filter-button" type="button" aria-label="Filter sources">
+          <svg><use href="#i-filter"></use></svg>
+        </button>
+      </div>
+
+      <main class="page-grid">
+        <aside class="filter-rail" id="filter-rail">
+          <section class="rail-section rail-intro">
+            <span class="eyebrow">SECTIONS</span>
+            <h2>Sections</h2>
+            <nav class="category-nav" id="category-nav" aria-label="News sections"></nav>
+          </section>
+
+          <section class="rail-section source-filter-section">
+            <div class="rail-heading">
+              <div>
+                <span class="eyebrow">SOURCES</span>
+                <h2>Sources</h2>
+              </div>
+              <button class="text-button" id="source-reset" type="button">Reset</button>
+            </div>
+            <div class="source-filter-list" id="source-filter-list"></div>
+          </section>
+
+          <section class="rail-section saved-filter">
+            <button class="saved-filter-button" id="saved-filter" type="button">
+              <span class="saved-filter-icon">
+                <svg><use href="#i-bookmark"></use></svg>
+              </span>
+              <span>
+                <strong>Saved</strong>
+                <small id="saved-count">0 saved</small>
+              </span>
+              <svg class="saved-arrow"><use href="#i-chevron-right"></use></svg>
+            </button>
+          </section>
+        </aside>
+
+        <section class="briefing-column">
+          <section class="briefing-head">
+            <div class="briefing-title">
+              <span class="eyebrow" id="briefing-kicker">TODAY'S BRIEF</span>
+              <h1 id="briefing-title">Today's Brief</h1>
+              <p id="briefing-subtitle">Macro, markets, the live wire &amp; the world</p>
+            </div>
+            <div class="briefing-date-control">
+              <button class="icon-button date-step" id="previous-date" type="button" aria-label="Previous day">
+                <svg><use href="#i-chevron-left"></use></svg>
+              </button>
+              <button class="date-button" id="date-button" type="button">
+                <svg><use href="#i-calendar"></use></svg>
+                <span id="date-button-label">Today</span>
+              </button>
+              <button class="icon-button date-step" id="next-date" type="button" aria-label="Next day">
+                <svg><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="metric-strip" id="metric-strip" aria-label="Today in numbers"></section>
+
+          <section class="command-bar" id="command-bar">
+            <label class="search-box">
+              <svg><use href="#i-search"></use></svg>
+              <input
+                id="search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="Search headlines, sources, tags"
+              />
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="view-segments" role="group" aria-label="Story scope">
+              <button class="segment is-active" data-scope="all" type="button">All</button>
+              <button class="segment" data-scope="important" type="button">Top</button>
+              <button class="segment" data-scope="saved" type="button">Saved</button>
+            </div>
+            <button class="sort-button" id="sort-button" type="button">
+              <svg><use href="#i-clock"></use></svg>
+              <span>Latest first</span>
+            </button>
+          </section>
+
+          <section class="lead-grid" id="lead-grid" aria-label="Top stories"></section>
+
+          <section class="feed-section" id="news-feed">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">LIVE WIRE</span>
+                <h2 id="feed-heading">The Wire</h2>
+              </div>
+              <span class="result-count" id="result-count">0 stories</span>
+            </div>
+            <div class="news-list" id="news-list"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-mark">0</span>
+              <h2>No matching stories</h2>
+              <p>Try another section, source or search term.</p>
+              <button class="secondary-button" id="clear-filters" type="button">Clear filters</button>
+            </div>
+          </section>
+        </section>
+
+        <aside class="insight-rail">
+          <section class="insight-section source-pulse">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">SOURCE PULSE</span>
+                <h2>Source Pulse</h2>
+              </div>
+              <span class="pulse-time" id="pulse-time">--:--</span>
+            </div>
+            <div class="source-pulse-list" id="source-pulse-list"></div>
+          </section>
+
+          <section class="insight-section day-map-section">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">DAY MAP</span>
+                <h2>Day Map</h2>
+              </div>
+            </div>
+            <div class="day-map" id="day-map"></div>
+          </section>
+
+          <section class="insight-section archive-section">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">ARCHIVE</span>
+                <h2>Archive</h2>
+              </div>
+            </div>
+            <div class="archive-list" id="archive-list"></div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>DAILY <em>Signal</em></span>
+        <p>Aggregated for information only. Not investment advice.</p>
+        <span id="footer-data-version">DATA v1</span>
+      </footer>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile sections" id="mobile-nav"></nav>
+
+    <dialog class="date-dialog" id="date-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">ARCHIVE</span>
+            <h2>Pick a date</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close">
+            <svg><use href="#i-x"></use></svg>
+          </button>
+        </div>
+        <div class="archive-picker" id="archive-picker"></div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script defer src="./app.js?v=12"></script>
+  </body>
+</html>

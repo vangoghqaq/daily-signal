@@ -1,0 +1,6 @@
+# Collected data is persisted via actions/cache, not committed.
+data/
+dist/
+node_modules/
+.DS_Store
+*.tmp

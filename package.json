@@ -1,0 +1,1 @@
+{"description":"Daily Signal — morning finance brief, collected and hosted on GitHub Pages","engines":{"node":">=20"},"name":"daily-signal","private":true,"scripts":{"collect":"node scripts/collect.mjs","serve":"node scripts/serve.mjs"},"type":"module","version":"1.0.0"}
