@@ -1,0 +1,62 @@
+name: Collect news and deploy Daily Signal
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore collector data cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: daily-signal-data-${{ github.run_id }}
+          restore-keys: |
+            daily-signal-data-
+      - name: Collect news
+        run: node scripts/collect.mjs
+      - name: Assemble static site
+        run: |
+          mkdir -p dist/data/archive
+          cp -R public/. dist/
+          cp data/latest.json data/archives.json dist/data/
+          cp -R data/archive/. dist/data/archive/
+          for b in dist/icons/*.png.b64; do base64 -d "$b" > "${b%.b64}"; rm "$b"; done
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
